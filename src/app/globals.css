@@ -1,0 +1,2004 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+  Tokens do design system. A descrição completa está em DESIGN.md.
+  As cores nascem de --brand, escolhida em Configurações (valor inicial em src/config/app.ts) e calculada em src/lib/theme.ts.
+  O estilo (clean, gradient, glass) e a fonte chegam por data-style e data-font no <html>.
+*/
+:root {
+  color-scheme: light;
+  --radius: 0.75rem;
+
+  --primary: var(--brand-primary-light);
+  --primary-foreground: var(--brand-on-primary-light);
+  --brand-ink: var(--brand-ink-light);
+  --brand-accent: oklch(from var(--primary) l c calc(h + 40));
+  --brand-gradient: linear-gradient(135deg, var(--primary), var(--primary));
+  /* Vizinhos da cor do projeto: um tom mais frio e um mais quente, para os degradês. */
+  --grad-cool: oklch(
+    from var(--primary) calc(l + 0.03) calc(c * 1.15) calc(h - 38)
+  );
+  --grad-warm: oklch(
+    from var(--primary) calc(l + 0.05) calc(c * 1.2) calc(h + 48)
+  );
+  --brand-soft: color-mix(in oklab, var(--primary) 11%, transparent);
+
+  --background: color-mix(in oklab, var(--brand) 4%, #f6f7fb);
+  --foreground: color-mix(in oklab, var(--brand) 14%, #0c0e16);
+  --card: #ffffff;
+  --card-foreground: var(--foreground);
+  --popover: #ffffff;
+  --popover-foreground: var(--foreground);
+  --secondary: color-mix(in oklab, var(--brand) 6%, #eceef4);
+  --secondary-foreground: var(--foreground);
+  --muted: color-mix(in oklab, var(--brand) 5%, #eef0f5);
+  --muted-foreground: color-mix(in oklab, var(--brand) 9%, #5a6373);
+  --accent: color-mix(in oklab, var(--brand) 9%, #eceef4);
+  --accent-foreground: var(--foreground);
+  --destructive: #dc2626;
+  --border: color-mix(in oklab, var(--brand) 14%, rgb(15 23 42 / 10%));
+  --input: color-mix(in oklab, var(--brand) 14%, rgb(15 23 42 / 26%));
+  --ring: var(--primary);
+
+  --sidebar: #ffffff;
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: color-mix(in oklab, var(--primary) 6%, transparent);
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-border: color-mix(in oklab, var(--brand) 12%, rgb(15 23 42 / 12%));
+  --sidebar-ring: var(--primary);
+  --active-soft: color-mix(in oklab, var(--primary) 11%, transparent);
+  --skeleton: color-mix(in oklab, var(--primary) 8%, transparent);
+  --skeleton-highlight: color-mix(in oklab, var(--primary) 9%, transparent);
+
+  --success: #15803d;
+  --warning: #b45309;
+  --status-open: #64748b;
+  --status-progress: var(--warning);
+  --status-done: var(--success);
+
+  --chart-1: var(--primary);
+  --chart-2: var(--brand-accent);
+  --chart-3: oklch(from var(--primary) l c calc(h - 40));
+
+  --surface-highlight: transparent;
+  --surface-shadow:
+    0 1px 2px rgb(15 23 42 / 5%), 0 4px 12px -6px rgb(15 23 42 / 10%);
+  --surface-blur: none;
+  --glow:
+    0 0 0 1px color-mix(in oklab, var(--primary) 22%, transparent),
+    0 6px 16px -10px color-mix(in oklab, var(--primary) 45%, transparent);
+
+  --ambient-1: color-mix(in oklab, var(--primary) 5%, transparent);
+  --ambient-2: transparent;
+  --ambient-3: transparent;
+
+  --app-font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --app-font-heading: var(--app-font-sans);
+  --app-heading-tracking: -0.028em;
+}
+
+.dark {
+  color-scheme: dark;
+
+  --primary: var(--brand-primary-dark);
+  --primary-foreground: var(--brand-on-primary-dark);
+  --brand-ink: var(--brand-ink-dark);
+  --brand-soft: color-mix(in oklab, var(--primary) 16%, transparent);
+
+  --background: color-mix(in oklab, var(--brand) 6%, #060609);
+  --foreground: #f2f2f7;
+  --card: color-mix(in oklab, var(--brand) 7%, #0f0f15);
+  --popover: color-mix(in oklab, var(--brand) 7%, #121219);
+  --secondary: rgb(255 255 255 / 7%);
+  --muted: color-mix(in oklab, var(--brand-ink) 6%, rgb(255 255 255 / 5%));
+  --muted-foreground: #9d9fae;
+  --accent: color-mix(in oklab, var(--brand-ink) 7%, rgb(255 255 255 / 7%));
+  --destructive: #f26464;
+  --border: color-mix(in oklab, var(--brand-ink) 9%, rgb(255 255 255 / 8%));
+  --input: color-mix(in oklab, var(--brand-ink) 12%, rgb(255 255 255 / 17%));
+
+  --sidebar: color-mix(in oklab, var(--brand) 6%, #09090d);
+  --sidebar-accent: color-mix(in oklab, var(--primary) 11%, transparent);
+  --sidebar-border: var(--border);
+  --active-soft: color-mix(in oklab, var(--primary) 20%, transparent);
+  --skeleton: color-mix(in oklab, var(--primary) 12%, transparent);
+  --skeleton-highlight: color-mix(in oklab, var(--primary) 14%, transparent);
+
+  --success: #34d399;
+  --warning: #fbbf24;
+  --status-open: #94a3b8;
+
+  --surface-highlight: rgb(255 255 255 / 3%);
+  --surface-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 5%), 0 1px 2px rgb(0 0 0 / 40%),
+    0 12px 28px -18px rgb(0 0 0 / 70%);
+  --glow:
+    0 0 0 1px color-mix(in oklab, var(--primary) 34%, transparent),
+    0 8px 20px -10px color-mix(in oklab, var(--primary) 50%, transparent);
+
+  --ambient-1: color-mix(in oklab, var(--primary) 9%, transparent);
+  --ambient-2: transparent;
+}
+
+[data-font='friendly'] {
+  --app-font-sans: 'Nunito Variable', ui-sans-serif, system-ui, sans-serif;
+  --app-heading-tracking: -0.018em;
+}
+
+[data-font='elegant'] {
+  --app-font-heading: 'Playfair Display Variable', Georgia, serif;
+  --app-heading-tracking: -0.012em;
+}
+
+/* Estilo gradient: a cor aparece em transição nos destaques. */
+[data-style='gradient'] {
+  --brand-gradient: linear-gradient(
+    135deg,
+    var(--grad-cool) 0%,
+    var(--primary) 50%,
+    var(--grad-warm) 100%
+  );
+  --ambient-1: color-mix(in oklab, var(--primary) 14%, transparent);
+  --ambient-2: color-mix(in oklab, var(--grad-warm) 10%, transparent);
+  --ambient-3: color-mix(in oklab, var(--grad-cool) 9%, transparent);
+}
+
+[data-style='gradient'].dark {
+  --ambient-1: color-mix(in oklab, var(--primary) 24%, transparent);
+  --ambient-2: color-mix(in oklab, var(--grad-warm) 15%, transparent);
+  --ambient-3: color-mix(in oklab, var(--grad-cool) 14%, transparent);
+}
+
+/* Estilo glass: superfícies translúcidas sobre luz ambiente. */
+[data-style='glass'] {
+  --brand-gradient: linear-gradient(
+    135deg,
+    var(--grad-cool) 0%,
+    var(--primary) 50%,
+    var(--grad-warm) 100%
+  );
+  --card: rgb(255 255 255 / 74%);
+  --popover: rgb(255 255 255 / 94%);
+  --sidebar: rgb(255 255 255 / 70%);
+  --surface-highlight: rgb(255 255 255 / 70%);
+  --surface-blur: blur(18px) saturate(1.3);
+  --ambient-1: color-mix(in oklab, var(--primary) 22%, transparent);
+  --ambient-2: color-mix(in oklab, var(--grad-warm) 17%, transparent);
+  --ambient-3: color-mix(in oklab, var(--grad-cool) 16%, transparent);
+}
+
+[data-style='glass'].dark {
+  --card: color-mix(in oklab, var(--brand) 7%, rgb(255 255 255 / 4%));
+  --popover: color-mix(in oklab, var(--brand) 7%, rgb(18 18 25 / 94%));
+  --sidebar: color-mix(in oklab, var(--brand) 6%, rgb(9 9 13 / 80%));
+  --surface-highlight: rgb(255 255 255 / 4%);
+  --ambient-1: color-mix(in oklab, var(--primary) 34%, transparent);
+  --ambient-2: color-mix(in oklab, var(--grad-warm) 22%, transparent);
+  --ambient-3: color-mix(in oklab, var(--grad-cool) 24%, transparent);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-status-open: var(--status-open);
+  --color-status-progress: var(--status-progress);
+  --color-status-done: var(--status-done);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-accent: var(--brand-accent);
+  --color-contrast: var(--contrast);
+  --color-contrast-foreground: var(--contrast-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-active-soft: var(--active-soft);
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 10px);
+  --shadow-surface: var(--surface-shadow);
+  --shadow-glow: var(--glow);
+  --font-sans: var(--app-font-sans);
+  --font-heading: var(--app-font-heading);
+  --animate-rise: rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scrollbar-color: color-mix(in oklab, var(--foreground) 22%, transparent)
+      transparent;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: 'ss01', 'cv11';
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--app-font-heading);
+    letter-spacing: var(--app-heading-tracking);
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--primary) 30%, transparent);
+  }
+
+  /* Tudo o que é clicável mostra o cursor de mão. */
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']),
+  summary,
+  label[for],
+  select {
+    cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Luz ambiente: manchas grandes e suaves atrás de todo o conteúdo. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(64rem 40rem at 6% -10%, var(--ambient-1), transparent 66%),
+    radial-gradient(54rem 38rem at 104% 2%, var(--ambient-2), transparent 68%),
+    radial-gradient(60rem 42rem at 62% 114%, var(--ambient-3), transparent 68%);
+}
+
+/* Superfície: a aparência de todo card e painel. */
+[data-slot='card'],
+.surface {
+  background-image: linear-gradient(
+    180deg,
+    var(--surface-highlight),
+    transparent 5rem
+  );
+  box-shadow: var(--surface-shadow);
+  -webkit-backdrop-filter: var(--surface-blur);
+  backdrop-filter: var(--surface-blur);
+}
+
+/* O menu lateral fica encostado na borda da tela: desfoque e uma luz fraca no alto, sem sombra. */
+[data-slot='sidebar-inner'] {
+  background-image: radial-gradient(
+    28rem 18rem at 0% 0%,
+    var(--ambient-1),
+    transparent 70%
+  );
+  -webkit-backdrop-filter: var(--surface-blur);
+  backdrop-filter: var(--surface-blur);
+}
+
+/* No celular o menu abre por cima da página, então precisa de um fundo quase opaco. */
+[data-slot='sidebar'][data-mobile='true'] {
+  background-color: var(--popover);
+  -webkit-backdrop-filter: var(--surface-blur);
+  backdrop-filter: var(--surface-blur);
+}
+
+.surface {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background-color: var(--card);
+}
+
+[data-style='gradient'] [data-slot='card'],
+[data-style='gradient'] .surface {
+  background-image: linear-gradient(
+    150deg,
+    color-mix(in oklab, var(--primary) 9%, transparent),
+    transparent 46%
+  );
+}
+
+[data-slot='popover-content'],
+[data-slot='dropdown-menu-content'],
+[data-slot='select-content'],
+[data-slot='dialog-content'],
+[data-slot='alert-dialog-content'] {
+  -webkit-backdrop-filter: var(--surface-blur);
+  backdrop-filter: var(--surface-blur);
+}
+
+.surface-interactive {
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.surface-interactive:hover {
+  border-color: color-mix(in oklab, var(--primary) 45%, var(--border));
+  transform: translateY(-2px);
+}
+
+/* Destaque com a cor do projeto: sólido no clean, degradê no gradient e no glass. */
+.brand-surface {
+  background-color: var(--primary);
+  background-image: var(--brand-gradient);
+  color: var(--primary-foreground);
+}
+
+.brand-glow {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 16%),
+    var(--glow);
+}
+
+:where([data-slot='button'], [data-slot$='-trigger'])[data-variant='default'][data-size] {
+  background-image: var(--brand-gradient);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 18%),
+    0 1px 2px rgb(15 23 42 / 18%),
+    0 10px 22px -12px color-mix(in oklab, var(--primary) 85%, transparent);
+  transition:
+    filter 0.2s ease,
+    transform 0.1s ease;
+}
+
+:where([data-slot='button'], [data-slot$='-trigger'])[data-variant='default'][data-size]:hover {
+  filter: brightness(1.07);
+}
+
+:where([data-slot='button'], [data-slot$='-trigger'])[data-size]:active {
+  transform: translateY(1px);
+}
+
+.brand-text {
+  color: var(--brand-ink);
+}
+
+[data-style='gradient'] .brand-text,
+[data-style='glass'] .brand-text {
+  background-image: linear-gradient(
+    115deg,
+    var(--brand-ink),
+    oklch(from var(--brand-ink) l c calc(h + 40))
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Bloco de ícone: um degradê leve na cor do próprio tom. */
+[data-slot='icon-tile']:not(.brand-surface) {
+  background-image: linear-gradient(
+    145deg,
+    color-mix(in oklab, currentcolor 24%, transparent),
+    color-mix(in oklab, currentcolor 4%, transparent)
+  );
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 10%);
+}
+
+[data-slot='progress-indicator'] {
+  background-image: linear-gradient(
+    90deg,
+    var(--grad-cool),
+    var(--primary) 55%,
+    var(--grad-warm)
+  );
+}
+
+/*
+  Faixa de destaque: um card com um degradê leve da marca nos cantos. Usada no
+  topo da visão geral (`DashboardHero`).
+*/
+.hero-panel {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-2xl);
+  background-color: var(--card);
+  background-image:
+    radial-gradient(
+      42rem 20rem at 100% 0%,
+      color-mix(in oklab, var(--grad-warm) 13%, transparent),
+      transparent 66%
+    ),
+    radial-gradient(
+      38rem 20rem at 0% 100%,
+      color-mix(in oklab, var(--grad-cool) 12%, transparent),
+      transparent 66%
+    ),
+    linear-gradient(
+      120deg,
+      color-mix(in oklab, var(--primary) 10%, transparent),
+      transparent 62%
+    );
+  box-shadow: var(--surface-shadow);
+  -webkit-backdrop-filter: var(--surface-blur);
+  backdrop-filter: var(--surface-blur);
+}
+
+.hero-chip {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: color-mix(in oklab, var(--foreground) 4%, transparent);
+}
+
+/*
+  Card de número: uma luz suave no canto com a cor do tom. O card em destaque
+  (`featured`) tem a mesma luz, um pouco mais presente.
+*/
+[data-metric] {
+  --tone: var(--primary);
+  --tone-glow: 22%;
+
+  position: relative;
+}
+
+[data-metric][data-tone='accent'] {
+  --tone: var(--chart-2);
+}
+
+[data-metric][data-tone='success'] {
+  --tone: var(--success);
+}
+
+[data-metric][data-tone='warning'] {
+  --tone: var(--warning);
+}
+
+[data-metric][data-tone='danger'] {
+  --tone: var(--destructive);
+}
+
+[data-metric][data-featured] {
+  --tone-glow: 32%;
+}
+
+[data-metric]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      16rem 9rem at 100% 0%,
+      color-mix(in oklab, var(--tone) var(--tone-glow), transparent),
+      transparent 70%
+    ),
+    linear-gradient(
+      180deg,
+      transparent 50%,
+      color-mix(in oklab, var(--tone) 8%, transparent)
+    );
+}
+
+[data-metric] > * {
+  position: relative;
+}
+
+/* Margem lateral da área logada, usada pelo cabeçalho e pelo conteúdo. */
+.page-gutter {
+  padding-inline: 1rem;
+}
+
+@media (width >= 48rem) {
+  .page-gutter {
+    padding-inline: 1.5rem;
+  }
+}
+
+/* Rótulo discreto acima do título das telas da área logada. */
+.page-eyebrow {
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+/* Rótulo pequeno acima dos títulos de seção da página inicial. */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--brand-ink);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  content: '';
+  width: 1.25rem;
+  height: 1px;
+  background: currentcolor;
+  opacity: 0.6;
+}
+
+/*
+  Item ativo do menu lateral: fundo suave na cor do projeto e texto na cor da marca.
+  Quando o destaque deslizante está pronto, é ele que desenha o fundo.
+*/
+/*
+  Espaço reservado enquanto o conteúdo carrega: um tom suave da cor do
+  projeto, com uma luz que atravessa da esquerda para a direita.
+*/
+[data-slot='skeleton'] {
+  background-color: var(--skeleton);
+  background-image: linear-gradient(
+    100deg,
+    transparent 35%,
+    var(--skeleton-highlight) 50%,
+    transparent 65%
+  );
+  background-repeat: no-repeat;
+  background-size: 250% 100%;
+  background-position: 110% 0;
+  animation: skeleton-sweep 1.7s ease-in-out infinite;
+}
+
+@keyframes skeleton-sweep {
+  to {
+    background-position: -10% 0;
+  }
+}
+
+.sidebar-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -10;
+  border-radius: var(--radius-lg);
+  opacity: 0;
+  pointer-events: none;
+  background-color: var(--active-soft);
+  background-image: linear-gradient(
+    90deg,
+    color-mix(in oklab, var(--primary) 16%, transparent),
+    color-mix(in oklab, var(--grad-warm) 6%, transparent)
+  );
+}
+
+/* Traço na cor do projeto, à esquerda do item ativo. Some com o menu recolhido. */
+.sidebar-indicator::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 3px;
+  height: 1.125rem;
+  border-radius: 0 3px 3px 0;
+  background: linear-gradient(180deg, var(--grad-cool), var(--grad-warm));
+  box-shadow: 0 0 10px color-mix(in oklab, var(--primary) 70%, transparent);
+  transform: translateY(-50%);
+}
+
+[data-collapsible='icon'] .sidebar-indicator::before {
+  display: none;
+}
+
+[data-indicator='ready'] > .sidebar-indicator {
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.2s ease,
+    height 0.2s ease;
+}
+
+[data-indicator='ready']
+  [data-slot='sidebar-menu-button'][data-active='true'] {
+  background: none;
+}
+
+[data-slot='sidebar-menu-button'][data-active='true'],
+[data-slot='sidebar-menu-button'][data-active='true']:hover {
+  background-color: var(--active-soft);
+  color: var(--brand-ink);
+}
+
+/* Linhas finas de grade usadas em fundos decorativos. */
+.grid-backdrop {
+  background-image:
+    linear-gradient(to right, var(--border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+  background-size: 3.5rem 3.5rem;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 30%, transparent);
+}
+
+/*
+  Movimento. Tudo anima só transform, opacity e clip-path, que não travam a
+  rolagem. Quem pede menos movimento vê o estado final, parado.
+*/
+@property --spin-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+/* Revelação ao rolar: coloque data-reveal no bloco. O atraso vem de --reveal-delay. */
+[data-motion='on'] [data-reveal]:not([data-revealed]) {
+  opacity: 0;
+}
+
+[data-motion='on'] [data-reveal][data-revealed='in'] {
+  animation: reveal-in 0.85s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+
+@keyframes reveal-in {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.98);
+    filter: blur(8px);
+  }
+}
+
+/* Animações em ciclo só rodam com o bloco na tela. */
+[data-motion='on'] [data-reveal]:not([data-inview]) .motion-loop {
+  animation-play-state: paused;
+}
+
+/* Luz que segue o cursor: coloque data-spotlight em um painel. */
+[data-spotlight] {
+  position: relative;
+}
+
+[data-spotlight]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    24rem circle at var(--mx, 50%) var(--my, 0%),
+    color-mix(in oklab, var(--primary) 16%, transparent),
+    transparent 62%
+  );
+}
+
+[data-spotlight]:hover::after {
+  opacity: 1;
+}
+
+/* Botão que se inclina na direção do cursor: data-magnetic em volta dele. */
+[data-magnetic] {
+  display: inline-flex;
+  transform: translate(var(--pull-x, 0), var(--pull-y, 0));
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Cabeçalho da página inicial: transparente no topo, ganha fundo ao rolar. */
+.site-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in oklab, var(--background) 74%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  backdrop-filter: blur(18px) saturate(1.4);
+}
+
+@keyframes header-solid {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Link de texto com um traço que cresce ao passar o cursor. */
+.nav-link {
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -0.3rem;
+  height: 1px;
+  background: currentcolor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-link:hover::after,
+.nav-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Entrada do topo da página inicial: cada palavra sobe de trás de uma máscara. */
+.hero-line {
+  display: inline-block;
+  overflow: clip;
+  margin-block: -0.14em;
+  padding-block: 0.14em;
+  vertical-align: bottom;
+}
+
+.hero-line > span {
+  display: inline-block;
+  animation: line-up 0.95s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: calc(var(--order, 0) * 70ms + 100ms);
+}
+
+@keyframes line-up {
+  from {
+    transform: translateY(118%) rotate(5deg);
+  }
+}
+
+.hero-fade {
+  animation: hero-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: calc(var(--order, 0) * 70ms + 100ms);
+}
+
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+    filter: blur(10px);
+  }
+}
+
+/* Brilho que atravessa o texto em destaque nos estilos gradient e glass. */
+[data-style='gradient'] .brand-shimmer,
+[data-style='glass'] .brand-shimmer {
+  background-image: linear-gradient(
+    110deg,
+    var(--brand-ink) 0%,
+    oklch(from var(--brand-ink) l c calc(h + 40)) 35%,
+    oklch(from var(--brand-ink) calc(l + 0.12) c calc(h + 20)) 50%,
+    oklch(from var(--brand-ink) l c calc(h + 40)) 65%,
+    var(--brand-ink) 100%
+  );
+  background-size: 220% 100%;
+  animation:
+    line-up 0.95s cubic-bezier(0.22, 1, 0.36, 1) backwards,
+    shimmer 7s ease-in-out infinite alternate;
+  animation-delay: calc(var(--order, 0) * 70ms + 100ms), 1.4s;
+}
+
+@keyframes shimmer {
+  to {
+    background-position: 100% 0;
+  }
+}
+
+/* Fundo de pontos que ondula e acende perto do cursor (componente DotField). */
+.dot-field {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.dot-fade {
+  mask-image: radial-gradient(
+    ellipse 90% 80% at 62% 34%,
+    #000 22%,
+    transparent 76%
+  );
+}
+
+/* Seletor de cor (react-colorful) com as medidas e os cantos do design system. */
+.react-colorful.color-picker-area {
+  width: 100%;
+  height: 11.5rem;
+  gap: 0.75rem;
+}
+
+.color-picker-area .react-colorful__saturation {
+  border-bottom: 0;
+  border-radius: var(--radius-md);
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+
+.color-picker-area .react-colorful__hue {
+  height: 0.75rem;
+  border-radius: 999px;
+}
+
+.color-picker-area .react-colorful__pointer {
+  width: 1.125rem;
+  height: 1.125rem;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 25%),
+    0 2px 6px rgb(0 0 0 / 35%);
+}
+
+.color-picker-area
+  .react-colorful__interactive:focus-visible
+  .react-colorful__pointer {
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 25%),
+    0 0 0 4px color-mix(in oklab, var(--ring) 50%, transparent);
+}
+
+/* Textura fina por cima de fundos grandes. */
+.grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0.2;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/*
+  Horizonte: um arco de luz que fecha o topo da página. Fica atrás do conteúdo
+  e acompanha a cor do projeto.
+*/
+.horizon {
+  position: absolute;
+  inset: -9rem 0 0;
+  z-index: -5;
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 22%,
+    #000 78%,
+    transparent
+  );
+}
+
+.horizon::before,
+.horizon::after {
+  content: '';
+  position: absolute;
+  top: 6.25rem;
+  left: 50%;
+  width: max(160%, 100rem);
+  aspect-ratio: 5;
+  border-radius: 50%;
+  translate: -50% 0;
+}
+
+.horizon::before {
+  border-top: 1px solid color-mix(in oklab, var(--primary) 78%, transparent);
+  background: radial-gradient(
+    ellipse 34% 62% at 50% 0%,
+    color-mix(in oklab, var(--primary) 20%, transparent),
+    transparent 72%
+  );
+  box-shadow:
+    0 -1px 0 0 color-mix(in oklab, var(--brand-accent) 30%, transparent),
+    0 -22px 70px -26px color-mix(in oklab, var(--primary) 70%, transparent);
+}
+
+.horizon::after {
+  box-shadow: 0 -36px 120px -30px
+    color-mix(in oklab, var(--brand-accent) 60%, transparent);
+  animation: glow-pulse 7s ease-in-out infinite alternate;
+}
+
+[data-style='clean'] .horizon {
+  opacity: 0.6;
+}
+
+/* Anéis grandes no canto do bloco de fecho, na cor do texto dele. */
+.cta-rings {
+  position: absolute;
+  right: -14rem;
+  bottom: -32rem;
+  width: 52rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: none;
+  background-image: repeating-radial-gradient(
+    circle at 50% 50%,
+    transparent 0 3.5rem,
+    color-mix(in oklab, currentcolor 26%, transparent) 3.5rem calc(3.5rem + 1px)
+  );
+  mask-image: radial-gradient(circle at 50% 50%, #000 12%, transparent 70%);
+}
+
+@media (min-width: 64rem) {
+  .cta-rings {
+    bottom: -20rem;
+  }
+}
+
+/* Luz ambiente em movimento, atrás do topo da página. */
+.aurora {
+  position: absolute;
+  inset: -6rem 0 auto;
+  z-index: -10;
+  height: 48rem;
+  pointer-events: none;
+  opacity: 0.55;
+}
+
+.dark .aurora {
+  opacity: 0.85;
+}
+
+[data-style='clean'] .aurora {
+  opacity: 0.3;
+}
+
+.aurora > span {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(96px);
+  will-change: transform;
+}
+
+.aurora > span:nth-child(1) {
+  top: 0;
+  left: 6%;
+  width: 34rem;
+  height: 30rem;
+  background: color-mix(in oklab, var(--primary) 42%, transparent);
+  animation: drift-a 19s ease-in-out infinite alternate;
+}
+
+.aurora > span:nth-child(2) {
+  top: 4rem;
+  right: 4%;
+  width: 30rem;
+  height: 28rem;
+  background: color-mix(in oklab, var(--brand-accent) 34%, transparent);
+  animation: drift-b 23s ease-in-out infinite alternate;
+}
+
+.aurora > span:nth-child(3) {
+  top: 16rem;
+  left: 36%;
+  width: 28rem;
+  height: 22rem;
+  background: color-mix(in oklab, var(--chart-3) 26%, transparent);
+  animation: drift-c 27s ease-in-out infinite alternate;
+}
+
+@keyframes drift-a {
+  to {
+    transform: translate(9rem, 5rem) scale(1.18);
+  }
+}
+
+@keyframes drift-b {
+  to {
+    transform: translate(-8rem, 7rem) scale(0.86);
+  }
+}
+
+@keyframes drift-c {
+  to {
+    transform: translate(6rem, -6rem) scale(1.22);
+  }
+}
+
+/*
+  Cena viva do topo (componente HeroScene): a janela fica inclinada, acompanha
+  o cursor e mostra o sistema funcionando sozinho.
+*/
+.scene {
+  --row-h: 3.25rem;
+}
+
+.scene-enter {
+  animation: scene-in 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.35s backwards;
+}
+
+@keyframes scene-in {
+  from {
+    opacity: 0;
+    transform: translate3d(5%, 2rem, 0) scale(0.94);
+  }
+}
+
+@media (min-width: 64rem) {
+  .scene-enter {
+    perspective: 1700px;
+  }
+
+  .scene-tilt {
+    transform: rotateY(calc(-13deg + var(--tilt-x, 0) * 5deg))
+      rotateX(calc(7deg - var(--tilt-y, 0) * 4deg));
+    transform-style: preserve-3d;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .scene-lift {
+    transform: translateZ(70px);
+  }
+
+  .scene-lift-far {
+    transform: translateZ(36px);
+  }
+}
+
+.scene-row {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: var(--row-h);
+  transform: translateY(calc(var(--row) * var(--row-h)));
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: row-in 0.65s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+@keyframes row-in {
+  from {
+    opacity: 0;
+    transform: translateY(calc((var(--row) - 1) * var(--row-h)));
+  }
+}
+
+.scene-cursor {
+  position: absolute;
+  top: 0;
+  right: 2.5rem;
+  z-index: 2;
+  transform: translateY(
+    calc((var(--row) + 1) * var(--row-h) + var(--row-h) * 0.5)
+  );
+  transition: transform 0.7s cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+
+.scene-window {
+  position: relative;
+  box-shadow:
+    0 0 0 1px var(--border),
+    0 44px 90px -40px rgb(0 0 0 / 55%),
+    0 0 90px -34px color-mix(in oklab, var(--primary) 55%, transparent);
+}
+
+/* Fio de luz no contorno da janela: mais forte nos cantos de cima e de baixo. */
+.scene-window::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    150deg,
+    color-mix(in oklab, var(--primary) 80%, transparent),
+    transparent 34%,
+    transparent 68%,
+    color-mix(in oklab, var(--brand-accent) 60%, transparent)
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+/* Reflexo que atravessa a janela de tempos em tempos, como vidro. */
+.scene-window::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(
+    108deg,
+    transparent 42%,
+    color-mix(in oklab, var(--foreground) 7%, transparent) 50%,
+    transparent 58%
+  );
+  transform: translateX(-120%);
+  animation: glare 9s ease-in-out 2.4s infinite;
+}
+
+@keyframes glare {
+  0%,
+  62% {
+    transform: translateX(-120%);
+  }
+
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+.scene-float {
+  box-shadow:
+    0 0 0 1px var(--border),
+    0 24px 48px -22px rgb(0 0 0 / 50%);
+}
+
+.click-ring {
+  animation: click-ring 0.55s ease-out both;
+}
+
+@keyframes click-ring {
+  from {
+    opacity: 0.7;
+    transform: scale(0.3);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+
+.pop {
+  display: inline-flex;
+  animation: pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+.count-in {
+  display: inline-block;
+  animation: count-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+@keyframes count-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.45em);
+    filter: blur(4px);
+  }
+}
+
+.toast-in {
+  animation: toast-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+}
+
+/* Barra que muda de tamanho com suavidade: a altura ou a largura vêm de transform. */
+.bar-y {
+  transform-origin: bottom;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bar-x {
+  transform-origin: left;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Reflexo que atravessa o botão principal de tempos em tempos. */
+.sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    110deg,
+    transparent 35%,
+    rgb(255 255 255 / 38%) 50%,
+    transparent 65%
+  );
+  transform: translateX(-130%);
+  animation: sheen 4.8s ease-in-out infinite;
+}
+
+@keyframes sheen {
+  0%,
+  55% {
+    transform: translateX(-130%);
+  }
+
+  100% {
+    transform: translateX(130%);
+  }
+}
+
+/* Seta do botão que avança ao passar o cursor. */
+.arrow-nudge svg {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.arrow-nudge:hover svg {
+  transform: translateX(4px);
+}
+
+/* Faixa de palavras grandes que corre sem parar (componente Marquee). */
+.marquee {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 9%,
+    #000 91%,
+    transparent
+  );
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee var(--marquee-time, 52s) linear infinite;
+}
+
+.marquee-track[data-direction='reverse'] {
+  animation-direction: reverse;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-shift {
+  from {
+    transform: translateX(var(--shift, 5%));
+  }
+
+  to {
+    transform: translateX(calc(var(--shift, 5%) * -1));
+  }
+}
+
+/* Texto só com o contorno das letras. */
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px
+    color-mix(in oklab, var(--foreground) 46%, transparent);
+}
+
+@keyframes lit {
+  from {
+    opacity: 0.16;
+  }
+}
+
+/* Vitrine dos benefícios: a linha enche e, ao terminar, passa para o próximo. */
+.tab-progress {
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+[data-state='active'] .tab-progress {
+  animation: tab-progress var(--tab-time, 6.5s) linear forwards;
+}
+
+.showcase:hover .tab-progress,
+.showcase:focus-within .tab-progress {
+  animation-play-state: paused;
+}
+
+@keyframes tab-progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* A descrição abre só no item escolhido. Em telas pequenas, todas ficam abertas. */
+.tab-detail {
+  display: grid;
+}
+
+@media (min-width: 64rem) {
+  .tab-detail {
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.4s ease;
+  }
+
+  [data-state='active'] .tab-detail {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+}
+
+/*
+  Anéis concêntricos atrás da ilustração, apagando para as bordas, com dois
+  pontos de luz em órbita.
+*/
+.stage-rings {
+  --ring: 4.25rem;
+
+  overflow: hidden;
+  background-image: repeating-radial-gradient(
+    circle at 50% 50%,
+    transparent 0 var(--ring),
+    color-mix(in oklab, var(--primary) 46%, var(--border)) var(--ring)
+      calc(var(--ring) + 1px)
+  );
+  mask-image: radial-gradient(circle at 50% 50%, #000 34%, transparent 80%);
+}
+
+.stage-orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(var(--ring) * 6 + 1px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  translate: -50% -50%;
+  animation: orbit 26s linear infinite;
+}
+
+.stage-orbit:nth-child(2) {
+  width: calc(var(--ring) * 8 + 1px);
+  animation-duration: 38s;
+  animation-direction: reverse;
+}
+
+.stage-orbit::before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  width: 7px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  translate: -50% 0;
+  background: var(--primary);
+  box-shadow: 0 0 14px 3px color-mix(in oklab, var(--primary) 70%, transparent);
+}
+
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* A ilustração inclina um pouco na direção do cursor. */
+.stage-tilt {
+  transform: perspective(1400px) rotateY(calc(var(--tilt-x, 0) * 7deg))
+    rotateX(calc(var(--tilt-y, 0) * -6deg));
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.stage-in {
+  animation: stage-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+@keyframes stage-in {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem) scale(0.96);
+    filter: blur(10px);
+  }
+}
+
+/*
+  Ilustrações dos benefícios: um roteiro de 6,5 segundos em ciclo. O texto é
+  digitado, depois cada peça entra na sua fase e todas saem juntas.
+*/
+.type-text {
+  animation: type-text 6.5s steps(22, end) infinite;
+}
+
+@keyframes type-text {
+  0%,
+  4% {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  26%,
+  92% {
+    clip-path: inset(0 0 0 0);
+  }
+
+  100% {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+
+.phase-1 {
+  animation: phase-1 6.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.phase-2 {
+  animation: phase-2 6.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.phase-3 {
+  animation: phase-3 6.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.phase-4 {
+  animation: phase-4 6.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes phase-1 {
+  0%,
+  27% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+
+  33%,
+  92% {
+    opacity: 1;
+    transform: none;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+}
+
+@keyframes phase-2 {
+  0%,
+  38% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+
+  44%,
+  92% {
+    opacity: 1;
+    transform: none;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+}
+
+@keyframes phase-3 {
+  0%,
+  49% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+
+  55%,
+  92% {
+    opacity: 1;
+    transform: none;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+}
+
+@keyframes phase-4 {
+  0%,
+  60% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+
+  66%,
+  92% {
+    opacity: 1;
+    transform: none;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+}
+
+/* Some enquanto as outras peças estão em destaque. */
+.phase-dim {
+  animation: phase-dim 6.5s ease-in-out infinite;
+}
+
+@keyframes phase-dim {
+  0%,
+  28% {
+    opacity: 1;
+  }
+
+  36%,
+  92% {
+    opacity: 0.28;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Botão sendo apertado no meio do roteiro. */
+.phase-press {
+  animation: phase-press 6.5s ease-in-out infinite;
+}
+
+@keyframes phase-press {
+  0%,
+  50%,
+  58%,
+  100% {
+    transform: none;
+  }
+
+  54% {
+    transform: scale(0.95);
+  }
+}
+
+/* Barras de gráfico que crescem em sequência, com a posição em --i. */
+.bar-grow {
+  transform-origin: bottom;
+  animation: bar-grow 6.5s cubic-bezier(0.22, 1, 0.36, 1) infinite backwards;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+
+@keyframes bar-grow {
+  0% {
+    transform: scaleY(0.04);
+  }
+
+  14%,
+  90% {
+    transform: scaleY(1);
+  }
+
+  100% {
+    transform: scaleY(0.04);
+  }
+}
+
+/* O destaque passa de uma peça para a outra, em três tempos. */
+.cycle-turn {
+  animation: cycle-turn 6s ease-in-out infinite backwards;
+  animation-delay: calc(var(--i, 0) * 2s);
+}
+
+@keyframes cycle-turn {
+  0%,
+  3% {
+    opacity: 0;
+  }
+
+  9%,
+  30% {
+    opacity: 1;
+  }
+
+  38%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.bell-ring {
+  transform-origin: 50% 10%;
+  animation: bell-ring 4.5s ease-in-out infinite;
+}
+
+@keyframes bell-ring {
+  0%,
+  22%,
+  100% {
+    transform: rotate(0);
+  }
+
+  4%,
+  12% {
+    transform: rotate(16deg);
+  }
+
+  8%,
+  16% {
+    transform: rotate(-14deg);
+  }
+}
+
+.slide-note {
+  animation: slide-note 4.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes slide-note {
+  0%,
+  18% {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.96);
+  }
+
+  30%,
+  90% {
+    opacity: 1;
+    transform: none;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.96);
+  }
+}
+
+/* Foco de luz que desce do alto da seção até o painel. */
+.spot-beam {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: -1;
+  width: min(76rem, 100%);
+  height: 46rem;
+  translate: -50% 0;
+  pointer-events: none;
+  background: conic-gradient(
+    from 0deg at 50% 0%,
+    transparent 136deg,
+    color-mix(in oklab, var(--primary) 32%, transparent) 166deg,
+    color-mix(in oklab, var(--brand-accent) 24%, transparent) 194deg,
+    transparent 224deg
+  );
+  filter: blur(34px);
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    #000 22%,
+    #000 36%,
+    transparent 94%
+  );
+  animation: beam-pulse 8s ease-in-out infinite alternate;
+}
+
+@keyframes beam-pulse {
+  from {
+    opacity: 0.6;
+    transform: scaleX(0.92);
+  }
+}
+
+.dark .spot-beam {
+  background: conic-gradient(
+    from 0deg at 50% 0%,
+    transparent 136deg,
+    color-mix(in oklab, var(--primary) 52%, transparent) 166deg,
+    color-mix(in oklab, var(--brand-accent) 36%, transparent) 194deg,
+    transparent 224deg
+  );
+}
+
+[data-style='clean'] .spot-beam {
+  opacity: 0.5;
+  animation: none;
+}
+
+/* Prévia do painel: inclinada no início, endireita conforme a página rola. */
+.preview-tilt {
+  transform-origin: top center;
+}
+
+.glow-pulse {
+  animation: glow-pulse 7s ease-in-out infinite alternate;
+}
+
+@keyframes glow-pulse {
+  from {
+    opacity: 0.22;
+    transform: scale(0.94);
+  }
+
+  to {
+    opacity: 0.5;
+    transform: scale(1.06);
+  }
+}
+
+.float-a {
+  animation: float 6s ease-in-out infinite alternate;
+}
+
+.float-b {
+  animation: float 7.5s ease-in-out -2s infinite alternate-reverse;
+}
+
+@keyframes float {
+  from {
+    transform: translateY(-9px);
+  }
+
+  to {
+    transform: translateY(9px);
+  }
+}
+
+/* Linha de gráfico que se desenha da esquerda para a direita. */
+.draw-in {
+  animation: draw-in 1.6s cubic-bezier(0.65, 0, 0.35, 1) 0.2s backwards;
+}
+
+@keyframes draw-in {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* Passos: o número se preenche e a linha avança conforme a página rola. */
+.step-track {
+  transform-origin: left;
+}
+
+/* Marcador de cada passo sobre a linha. */
+.step-node {
+  translate: 0 -50%;
+  box-shadow: 0 0 16px 2px color-mix(in oklab, var(--primary) 70%, transparent);
+}
+
+@keyframes node-on {
+  from {
+    opacity: 0.25;
+    transform: scale(0.5);
+    box-shadow: none;
+  }
+}
+
+@keyframes fill-up {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* Borda luminosa que percorre o contorno do painel. */
+.spin-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: conic-gradient(
+    from var(--spin-angle),
+    transparent 0 68%,
+    var(--primary) 84%,
+    var(--brand-accent) 93%,
+    transparent 100%
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  animation: spin-border 7s linear infinite;
+}
+
+@keyframes spin-border {
+  to {
+    --spin-angle: 360deg;
+  }
+}
+
+/*
+  Nome do projeto em letras gigantes no rodapé. O tamanho se ajusta à
+  quantidade de letras (--chars) e a cor acende onde o cursor passa.
+*/
+.wordmark {
+  font-size: min(15rem, calc(150vw / var(--chars, 10)));
+  line-height: 0.82;
+  color: transparent;
+  background-image:
+    radial-gradient(
+      20rem circle at var(--mx, 50%) var(--my, 130%),
+      var(--primary),
+      transparent 72%
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in oklab, var(--foreground) 24%, transparent),
+      color-mix(in oklab, var(--foreground) 3%, transparent)
+    );
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* Barra fina no topo que acompanha a rolagem da página. */
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 40;
+  height: 2px;
+  transform: scaleX(0);
+  transform-origin: left;
+  background: var(--brand-gradient, var(--primary));
+  pointer-events: none;
+}
+
+@keyframes scroll-progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes drift-out {
+  to {
+    opacity: 0.45;
+    transform: translateY(4.5rem) scale(0.95);
+  }
+}
+
+@keyframes preview-flatten {
+  from {
+    opacity: 0.4;
+    transform: rotateX(22deg) scale(0.86);
+  }
+
+  to {
+    opacity: 1;
+    transform: rotateX(0deg) scale(1);
+  }
+}
+
+/* Efeitos ligados à rolagem. Sem suporte do navegador, tudo fica no estado final. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .scroll-progress {
+      animation: scroll-progress linear both;
+      animation-timeline: scroll(root);
+    }
+
+    .site-header::before {
+      animation: header-solid linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 7rem;
+    }
+
+    /* Título que acende palavra por palavra. A posição de cada uma vem em --w. */
+    .lit-words > span {
+      animation: lit linear both;
+      animation-timeline: view();
+      animation-range: cover calc(6% + var(--w, 0) * 1.4%) cover
+        calc(26% + var(--w, 0) * 1.4%);
+    }
+
+    /* O topo se afasta com profundidade enquanto sai da tela. */
+    .hero-drift {
+      animation: drift-out linear both;
+      animation-timeline: view();
+      animation-range: exit 8% exit 100%;
+    }
+
+    .marquee-shift {
+      animation: marquee-shift linear both;
+      animation-timeline: view();
+    }
+
+    .step-fill {
+      animation: fill-up linear both;
+      animation-timeline: view();
+      animation-range: cover calc(12% + var(--i, 0) * 6%) cover
+        calc(32% + var(--i, 0) * 6%);
+    }
+
+    .step-node {
+      animation: node-on linear both;
+      animation-timeline: view();
+      animation-range: cover calc(14% + var(--i, 0) * 6%) cover
+        calc(24% + var(--i, 0) * 6%);
+    }
+
+    .step-track {
+      animation: grow-x linear both;
+      animation-timeline: view();
+      animation-range: cover 14% cover 46%;
+    }
+
+    @media (min-width: 64rem) {
+      .preview-tilt {
+        animation: preview-flatten linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 38%;
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-loop,
+  [data-slot='skeleton'],
+  .aurora > span,
+  .horizon::after,
+  .spot-beam,
+  .scene-window::after,
+  .sheen::after,
+  .spin-border::before,
+  .marquee-track {
+    animation: none !important;
+  }
+
+  [data-state='active'] .tab-progress {
+    transform: scaleX(1);
+  }
+
+  [data-magnetic],
+  .scene-tilt,
+  .stage-tilt {
+    transform: none;
+  }
+
+  [data-motion='on'] [data-reveal]:not([data-revealed]) {
+    opacity: 1;
+  }
+}
